@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "Mini-Plataforma Inscrições & Seleção",
+    "description": "Coleção para testar endpoints da API de inscrições e seleção.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registrar Candidato",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Candidato Teste\",\n  \"email\": \"teste@exemplo.com\",\n  \"password\": \"senha123\",\n  \"idade\": 20\n}" },
+        "url": { "raw": "{{base_url}}/api/register", "host": ["{{base_url}}"], "path": ["api", "register"] }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"teste@exemplo.com\",\n  \"password\": \"senha123\"\n}" },
+        "url": { "raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api", "login"] }
+      }
+    },
+    {
+      "name": "Listar Programas",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/programas", "host": ["{{base_url}}"], "path": ["api", "programas"] }
+      }
+    },
+    {
+      "name": "Mostrar Programa (admin)",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/api/programas/1", "host": ["{{base_url}}"], "path": ["api", "programas", "1"] }
+      }
+    },
+    {
+      "name": "Criar Programa (admin)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Novo Programa\",\n  \"descricao\": \"Descrição\",\n  \"data_inicio\": \"2025-09-01\",\n  \"data_final\": \"2025-09-30\",\n  \"estado\": true\n}" },
+        "url": { "raw": "{{base_url}}/api/programas", "host": ["{{base_url}}"], "path": ["api", "programas"] }
+      }
+    },
+    {
+      "name": "Editar Programa (admin)",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Programa Editado\"\n}" },
+        "url": { "raw": "{{base_url}}/api/programas/1", "host": ["{{base_url}}"], "path": ["api", "programas", "1"] }
+      }
+    },
+    {
+      "name": "Excluir Programa (admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/api/programas/1", "host": ["{{base_url}}"], "path": ["api", "programas", "1"] }
+      }
+    },
+    {
+      "name": "Listar Candidaturas (autenticado)",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/api/candidaturas", "host": ["{{base_url}}"], "path": ["api", "candidaturas"] }
+      }
+    },
+    {
+      "name": "Submeter Candidatura (autenticado)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"programa_id\": 1\n}" },
+        "url": { "raw": "{{base_url}}/api/candidaturas", "host": ["{{base_url}}"], "path": ["api", "candidaturas"] }
+      }
+    },
+    {
+      "name": "Mostrar Candidatura (admin)",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/api/candidaturas/1", "host": ["{{base_url}}"], "path": ["api", "candidaturas", "1"] }
+      }
+    },
+    {
+      "name": "Editar Candidatura (admin)",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"programa_id\": 2\n}" },
+        "url": { "raw": "{{base_url}}/api/candidaturas/1", "host": ["{{base_url}}"], "path": ["api", "candidaturas", "1"] }
+      }
+    },
+    {
+      "name": "Excluir Candidatura (admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+        "url": { "raw": "{{base_url}}/api/candidaturas/1", "host": ["{{base_url}}"], "path": ["api", "candidaturas", "1"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
+  ]
+}
